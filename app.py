@@ -63,6 +63,17 @@ Expander **📐 Mathematische Formulierung**.
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vorrang-je-takt-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Viele fahrerlose Fahrzeuge teilen sich schmale Gänge. Statt ganze Wege im Voraus zu planen, wird in jedem Zeitschritt neu entschieden, wer wohin rückt. Wer schon am längsten auf sein Ziel wartet, wählt zuerst. Wer ihm im Weg steht, <strong>erbt seinen Vorrang</strong> und muss ausweichen. Kann er das nicht, probiert der Wartende ein anderes Feld. Dass damit jedes Fahrzeug sein Ziel erreicht, ist nur unter einer Voraussetzung zugesagt: Je zwei benachbarte Felder liegen auf einem <strong>Rundweg</strong>. In einer Sackgasse fehlt der, und zwei Fahrzeuge können sich dauerhaft gegenüberstehen. Die Demo zeigt beides an ausgedachten Flächen: wie weit die Regel trägt und wo sie hängen bleibt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/vorrang-je-takt-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert PIBT", expanded=True):
     st.markdown(
         """
@@ -222,6 +233,26 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vorrang-je-takt-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine Fläche aus befahrbaren Feldern, Fahrzeuge mit ihren Standorten und je ein Ziel. Gesucht ist in jedem Takt für jedes Fahrzeug das nächste Feld, so dass nie zwei auf demselben stehen und keine zwei die Plätze tauschen.
+
+| Symbol | Bedeutung |
+|---|---|
+| $G=(V,E)$ | Fläche als Graph: befahrbare Felder und Verbindungen zwischen Nachbarfeldern |
+| $A$ | Menge der Fahrzeuge |
+| $i$, $j$, $k$ | Fahrzeuge: das entscheidende, ein anderes, das schiebende |
+| $p_i(t)$, $z_i(t)$ | Feld und Ziel des Fahrzeugs $i$ in Takt $t$ |
+| $q_i(t)$ | Takte seit dem letzten erreichten Ziel, also der Vorrang |
+| $\varepsilon_i$ | feste Zufallszahl für Gleichstände im Vorrang |
+| $c$ | Feld, das ein Fahrzeug gerade ausprobiert |
+| $\mathrm{diam}(G)$ | längster kürzester Weg zwischen zwei Feldern |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/vorrang-je-takt-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Fläche.** Ein Graph $G = (V, E)$ aus den befahrbaren Feldern; benachbarte Felder sind durch eine Kante verbunden. Fahrzeug $i$ aus $A$ steht in
